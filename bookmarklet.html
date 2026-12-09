@@ -1,0 +1,151 @@
+<a href="javascript:(function(){
+    var w = window.open('', '_blank', 'width=300,height=200');
+    w.document.open();
+    w.document.write(`
+    <html>
+    <head>
+        <title>Timer</title>
+        <style>
+            body {
+                font: 40px monospace;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                margin: 0;
+            }
+            p {
+                margin: 0;
+            }     
+        </style>
+    </head>
+    <body>
+        <p id='countdown'>10:00</p>
+        <div>
+            <button id='startBtn'>Start</button>
+            <button id='pauseBtn'>Pause</button>
+            <button id='resetBtn'>Reset</button>
+            <button id='bounceBtn'>Bounce Me!</button>
+        </div>
+    <script>
+        var id = null;
+        var bounceId = null;
+        var bounceNum = 0;
+        var startingMin = 10;
+        var time = startingMin * 60;
+        var countdownEl = document.getElementById('countdown');
+        var lrWallFlag = false;
+        var TbWallFlag = false;
+        var flashing = false;
+
+        function start(){
+            if (id) return;
+            id = setInterval(updateCountdown, 1000);
+        }
+
+        function pause(){
+            clearInterval(id);
+            id = null;
+        }
+
+        function reset(){
+            pause();
+            time = startingMin * 60;
+            countdownEl.textContent = '10:00';
+        }
+
+        function updateCountdown() {
+            time--;
+            var minutes = Math.floor(time / 60);
+            var seconds = time - minutes * 60;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+            countdownEl.textContent = minutes + ':' + String(seconds).padStart(2, '0');
+            if (time <= 0) clearInterval(id);
+        }
+
+        function getRandomColor() {
+            var r = Math.floor(Math.random() * 256);
+            var g = Math.floor(Math.random() * 256);
+            var b = Math.floor(Math.random() * 256);
+            return 'rgb(' + r + ',' + g + ',' + b + ')';
+        }
+
+        function bounceCount(count){
+            count += 1;
+            if (count>1){
+                count = count - (Math.floor(count / 2))*2;
+            }
+            return count;
+        }
+
+        var x = 100;
+        var y = 100;
+        var dx = 1;
+        var dy = 1;
+        var sw = screen.availWidth;
+        var sh = screen.availHeight;
+        var W = window.outerWidth;
+        var H = window.outerHeight;
+
+        function bounce(){
+            bounceNum = bounceCount(bounceNum);
+            if (bounceNum == 1){
+                bounceId = setInterval(function(){
+                    var ww = window.outerWidth;
+                    var wh = window.outerHeight;
+                    lrWallFlag = false;
+                    tbWallFlag = false;
+                    x += dx;
+                    y += dy;
+                    if (x <= 0) {x = 0; dx = -dx; lrWallFlag = true;}
+                    if (x + ww >= sw) {x = sw - ww; dx = -dx; lrWallFlag = true;}
+                    if (y <= 0) {y = 0; dy = -dy; tbWallFlag = true;}
+                    if (y + wh >= sh) {y = sh - wh; dy = -dy; tbWallFlag = true;}
+                    if (lrWallFlag || tbWallFlag) {
+                        if (!flashing) {document.body.style.backgroundColor = getRandomColor();}
+                    }
+                    window.moveTo(x, y);
+                    if (x < 10 || sw - (x + ww) < 10) {lrWallFlag = true;}
+                    if (y < 10 || sh - (y + wh) < 10) {tbWallFlag = true;}
+                    if (lrWallFlag && tbWallFlag && !flashing) {
+                        flashing = true;
+                        var temp = document.body.style.backgroundColor;
+                        document.body.style.backgroundColor = 'yellow';
+                        setTimeout(function(){
+                            document.body.style.backgroundColor = temp;
+                            flashing = false;
+                        }, 1000);
+                    }
+                }, 16);
+            } else {
+                clearInterval(bounceId);
+                bounceId = null;
+            }
+        }
+
+        startBtn.addEventListener('click', start);
+        pauseBtn.addEventListener('click', pause);
+        resetBtn.addEventListener('click', reset);
+        bounceBtn.addEventListener('click', bounce);
+
+        window.addEventListener('resize', function(){
+            if (window.outerWidth !== W || window.outerHeight !== H) {
+                window.resizeTo(W, H);
+            }
+        });
+
+        document.addEventListener('keydown', function(e){
+            var k = e.key.toLowerCase()
+            if (k == 's'){start();}
+            if (k == 'p'){pause();}
+            if (k == 'r'){reset();}
+            if (k == 'b'){bounce();}
+            if (k == 'c'){window.close();}
+        });
+    <\/script>
+    </body>
+    </html>
+    `);
+    w.document.close();
+})();">10 Minute Timer</a>
