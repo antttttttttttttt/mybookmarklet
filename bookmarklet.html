@@ -75,7 +75,7 @@
             count += 1;
             if (count>1){
                 count = count - (Math.floor(count / 2))*2;
-            }
+            };
             return count;
         }
 
@@ -98,16 +98,16 @@
                     tbWallFlag = false;
                     x += dx;
                     y += dy;
-                    if (x <= 0) {x = 0; dx = -dx; lrWallFlag = true;}
-                    if (x + ww >= sw) {x = sw - ww; dx = -dx; lrWallFlag = true;}
-                    if (y <= 0) {y = 0; dy = -dy; tbWallFlag = true;}
-                    if (y + wh >= sh) {y = sh - wh; dy = -dy; tbWallFlag = true;}
+                    if (x <= 0) {x = 0; dx = -dx; lrWallFlag = true;};
+                    if (x + ww >= sw) {x = sw - ww; dx = -dx; lrWallFlag = true;};
+                    if (y <= 0) {y = 0; dy = -dy; tbWallFlag = true;};
+                    if (y + wh >= sh) {y = sh - wh; dy = -dy; tbWallFlag = true;};
                     if (lrWallFlag || tbWallFlag) {
-                        if (!flashing) {document.body.style.backgroundColor = getRandomColor();}
-                    }
+                        if (!flashing) {document.body.style.backgroundColor = getRandomColor();};
+                    };
                     window.moveTo(x, y);
-                    if (x < 10 || sw - (x + ww) < 10) {lrWallFlag = true;}
-                    if (y < 10 || sh - (y + wh) < 10) {tbWallFlag = true;}
+                    if (x < 10 || sw - (x + ww) < 10) {lrWallFlag = true;};
+                    if (y < 10 || sh - (y + wh) < 10) {tbWallFlag = true;};
                     if (lrWallFlag && tbWallFlag && !flashing) {
                         flashing = true;
                         var temp = document.body.style.backgroundColor;
@@ -116,12 +116,12 @@
                             document.body.style.backgroundColor = temp;
                             flashing = false;
                         }, 1000);
-                    }
+                    };
                 }, 16);
             } else {
                 clearInterval(bounceId);
                 bounceId = null;
-            }
+            };
         }
 
         startBtn.addEventListener('click', start);
@@ -132,16 +132,16 @@
         window.addEventListener('resize', function(){
             if (window.outerWidth !== W || window.outerHeight !== H) {
                 window.resizeTo(W, H);
-            }
+            };
         });
 
         document.addEventListener('keydown', function(e){
-            var k = e.key.toLowerCase()
-            if (k == 's'){start();}
-            if (k == 'p'){pause();}
-            if (k == 'r'){reset();}
-            if (k == 'b'){bounce();}
-            if (k == 'c'){window.close();}
+            var k = e.key.toLowerCase();
+            if (k == 's'){start();};
+            if (k == 'p'){pause();};
+            if (k == 'r'){reset();};
+            if (k == 'b'){bounce();};
+            if (k == 'c'){window.close();};
         });
     <\/script>
     </body>
